@@ -1,0 +1,23 @@
+ContactTest.java
+
+
+# Compiled class files
+*.class
+
+# Package Files (like JARs/WARs)
+*.jar
+*.war
+*.ear
+
+# Log files
+*.log
+
+# VS Code/IDE files (e.g., config, workspace settings)
+.vscode/
+.idea/
+.project
+.classpath
+
+# Build directories (common with Maven/Gradle)
+/target/
+/build/
