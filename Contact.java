@@ -7,7 +7,7 @@ import java.util.regex.Pattern;
 
 public class Contact {
     private String name;
-    private int phoneNumber;
+    private String phoneNumber;
     private String email;
     // setters and getters
     // name
@@ -15,14 +15,23 @@ public class Contact {
         return name;
     }
     public void setName(String name){
-        this.name = name;
+        if(name == null || name.trim().isEmpty()){
+            throw new IllegalArgumentException("Error: name cannot be empty");
+        }else{
+            this.name = name.trim();
+        }
     }
     // phoneNumber
-    public int getPhoneNumber(){
+    public String getPhoneNumber(){
         return phoneNumber;
     }
-    public void setPhoneNumber(int phoneNumber){
-        this.phoneNumber = phoneNumber;
+    public void setPhoneNumber(String phoneNumber){
+        if(this.isValidPhoneNumber(phoneNumber)){
+            this.phoneNumber = phoneNumber;
+        }else {
+            // System.out.println("Error: Invalid email format provided.");
+            throw new IllegalArgumentException("Error: Invalid phone number format provided.");
+        }
     }
     // email
     public String getEmail(){
@@ -32,7 +41,8 @@ public class Contact {
         if(this.isValidEmail(email)){
             this.email = email;
         }else {
-            System.out.println("Error: Invalid email format provided.");
+            // System.out.println("Error: Invalid email format provided.");
+            throw new IllegalArgumentException("Error: Invalid email format provided.");
         }
     }
     // methods
@@ -43,14 +53,25 @@ public class Contact {
         }
         return email.matches(emailRegex);
     }
+    public boolean isValidPhoneNumber(String phoneNumber){
+        String phoneNumberRegex = "^(\\+?)([0-9\\s]{1,})$";
+        if(phoneNumber == null){
+            return false;
+        }
+        return phoneNumber.matches(phoneNumberRegex);
+    }
+    @Override
     public String toString(){
-        return String.format("Name: %s | Phone number: %d | Email: %s", this.name, this.phoneNumber, this.email);
+        return String.format("Name: %s | Phone number: %s | Email: %s", this.name, this.phoneNumber, this.email);
     }
     // Constructors
     public Contact(){};
-    public Contact(String name, int phoneNumber, String email){
-        this.name = name;
-        this.phoneNumber = phoneNumber;
-        this.email = email;
+    public Contact(String name, String phoneNumber, String email){
+        // this.name = name;
+        setName(name);
+        // this.phoneNumber = phoneNumber;
+        setPhoneNumber(phoneNumber);
+        // this.email = email;
+        setEmail(email);
     }
 }
